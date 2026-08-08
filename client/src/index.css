@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme {
+  
+  --color-bodhi-maroon: #7A2E33;
+  --color-bodhi-maroon-deep: #4A1B1F;
+  --color-bodhi-gold: #C9A227;
+  --color-bodhi-gold-light: #E8C766;
+  --color-bodhi-navy: #1C2541;
+  --color-bodhi-navy-deep: #10162B;
+  --color-bodhi-cream: #F7F1E6;
+
+  
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bodhi-cream);
+    color: var(--color-bodhi-navy-deep);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ============================================
+   CUSTOM ANIMATIONS
+   ============================================ */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSlow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ============================================
+   CUSTOM UTILITY CLASSES
+   ============================================ */
+
+/* Animations */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 3s ease-in-out infinite;
+}
+
+/* Text Colors */
+.text-bodhi-maroon {
+  color: var(--color-bodhi-maroon);
+}
+.text-bodhi-maroon-deep {
+  color: var(--color-bodhi-maroon-deep);
+}
+.text-bodhi-gold {
+  color: var(--color-bodhi-gold);
+}
+.text-bodhi-gold-light {
+  color: var(--color-bodhi-gold-light);
+}
+.text-bodhi-navy {
+  color: var(--color-bodhi-navy);
+}
+.text-bodhi-navy-deep {
+  color: var(--color-bodhi-navy-deep);
+}
+.text-bodhi-cream {
+  color: var(--color-bodhi-cream);
+}
+
+/* Background Colors */
+.bg-bodhi-maroon {
+  background-color: var(--color-bodhi-maroon);
+}
+.bg-bodhi-maroon-deep {
+  background-color: var(--color-bodhi-maroon-deep);
+}
+.bg-bodhi-gold {
+  background-color: var(--color-bodhi-gold);
+}
+.bg-bodhi-gold-light {
+  background-color: var(--color-bodhi-gold-light);
+}
+.bg-bodhi-navy {
+  background-color: var(--color-bodhi-navy);
+}
+.bg-bodhi-navy-deep {
+  background-color: var(--color-bodhi-navy-deep);
+}
+.bg-bodhi-cream {
+  background-color: var(--color-bodhi-cream);
+}
+
+/* Border Colors */
+.border-bodhi-gold {
+  border-color: var(--color-bodhi-gold);
+}
+.border-bodhi-maroon {
+  border-color: var(--color-bodhi-maroon);
+}
+.border-bodhi-navy {
+  border-color: var(--color-bodhi-navy);
+}
+
+/* Font Families */
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bodhi-cream);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bodhi-gold);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bodhi-maroon);
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-bodhi-gold) var(--color-bodhi-cream);
+}
+
+::selection {
+  background-color: var(--color-bodhi-gold);
+  color: white;
+}
+
+::-moz-selection {
+  background-color: var(--color-bodhi-gold);
+  color: white;
+}
+
+/* Glow animations */
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 20px rgba(201, 162, 39, 0.3); }
+  50% { text-shadow: 0 0 40px rgba(201, 162, 39, 0.6); }
+}
+
+.glow-text {
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* Button pulse */
+@keyframes buttonPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(201, 162, 39, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(201, 162, 39, 0.6); }
+}
+
+.btn-pulse {
+  animation: buttonPulse 2s ease-in-out infinite;
+}
